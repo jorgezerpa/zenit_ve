@@ -2,16 +2,23 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { FaWhatsapp, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
-import { IoCheckmarkCircleOutline } from 'react-icons/io5';
+import Link from 'next/link';
+import { FaWhatsapp, FaChevronLeft, FaChevronRight, FaChevronDown, FaPlay } from 'react-icons/fa';
+import { IoCheckmarkCircleOutline, IoHelpCircleOutline } from 'react-icons/io5';
+import { PRODUCTS } from '@/constants/PRODUCTS';
 
 // Interfaces
 interface Product {
   id: string;
   title: string;
   price: number;
-  description: string;
+  description: string[];
   images: string[];
+}
+
+interface FAQItem {
+  question: string;
+  answer: string;
 }
 
 const PHONE_NUMBER = "584128762882";
@@ -19,52 +26,29 @@ const PRELOADED_MESSAGE = encodeURIComponent("Hola, quisiera realizar la compra 
 const WHATSAPP_LINK = `https://wa.me/${PHONE_NUMBER}?text=${PRELOADED_MESSAGE}`;
 
 // Products Data Object
-const PRODUCTS: Product[] = [
+
+
+// Frequently Asked Questions
+const FAQS: FAQItem[] = [
   {
-    id: "6",
-    title: "Barra 2 en 1 dominadas y paralelas",
-    price: 105,
-    description: "incluye kit de instalacion",
-    images: ["/images/img-6.png", "/images/measures-6.png"]
+    question: "¿Tienen envíos gratis?",
+    answer: "Si compras por Mercado Libre, sí. Si no, enviamos con cobro a destino por ZOOM ou MRW."
   },
   {
-    id: "1",
-    title: "Barra de dominadas para puerta",
-    price: 50,
-    description: "incluye kit de instalacion",
-    images: ["/images/img-1.png", "/images/measures-1.png"]
+    question: "¿Qué tan resistentes son las barras?",
+    answer: "Están hechas con tubos de hierro al carbono y soldadura MMA. Están diseñadas para aguantar décadas de uso intensivo sin riesgo de que se rompan."
   },
   {
-    id: "4",
-    title: "Barras paralelas",
-    price: 130,
-    description: "",
-    images: ["/images/img-4.png", "/images/measures-4.png"]
+    question: "¿Es difícil instalarlas?",
+    answer: "Solo requieres un taladro y unos 20 minutos de tu tiempo. Dándole click a cada producto encontrarás una imagen listando los materiales necesarios y una guía paso a paso de cómo instalarla, además de recomendaciones sobre dónde sí y dónde no las puedes instalar según el producto y tu caso específico."
   },
   {
-    id: "2",
-    title: "Barra de dominadas para pared",
-    price: 85,
-    description: "incluye kit de instalacion",
-    images: ["/images/img-2.png", "/images/measures-2.png"]
-  },
-  {
-    id: "5",
-    title: "Barras paralelas para pared",
-    price: 80,
-    description: "incluye kit de instalacion",
-    images: ["/images/img-5.png", "/images/measures-5.png"]
-  },
-  {
-    id: "3",
-    title: "Estación de dominadas",
-    price: 220,
-    description: "",
-    images: ["/images/img-3.png", "/images/measures-3.png"]
+    question: "¿Qué tasa de cambio usan?",
+    answer: "Todos los precios publicados se convierten a Bolívares (Bs.) usando la tasa oficial del dólar del Banco Central de Venezuela (BCV)."
   }
 ];
 
-// Sub-component for product card image gallery slider
+// Sub-component for product image gallery slider
 function ProductImageSlider({ images, alt }: { images: string[]; alt: string }) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -83,7 +67,7 @@ function ProductImageSlider({ images, alt }: { images: string[]; alt: string }) 
       <div className="relative w-full h-full">
         <Image
           src={images[currentIndex] || images[0]}
-          alt={`${alt} - ${currentIndex + 1}`}
+          alt={`${alt} - Imagen ${currentIndex + 1}`}
           fill
           className="object-contain transition-all duration-300"
         />
@@ -126,6 +110,36 @@ function ProductImageSlider({ images, alt }: { images: string[]; alt: string }) 
   );
 }
 
+// Sub-component for FAQ item accordion
+function FAQAccordionItem({ item }: { item: FAQItem }) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div className="border border-[#35312D] rounded-xl overflow-hidden bg-[#120E08]/60 transition-all">
+      <button
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full p-4 flex items-center justify-between text-left gap-4 hover:bg-[#35312D]/30 transition-colors"
+      >
+        <span className="font-semibold text-white text-sm md:text-base flex items-center gap-2">
+          <IoHelpCircleOutline className="text-[#3B82F6] text-xl shrink-0" />
+          {item.question}
+        </span>
+        <FaChevronDown
+          className={`text-xs text-gray-400 transition-transform duration-300 shrink-0 ${
+            isOpen ? 'rotate-180 text-[#3B82F6]' : ''
+          }`}
+        />
+      </button>
+      {isOpen && (
+        <div className="px-4 pb-4 pt-1 text-xs md:text-sm text-gray-300 border-t border-[#35312D]/50 bg-[#120E08]/80 leading-relaxed">
+          {item.answer}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function ZenitPage() {
   return (
     <div className="min-h-screen bg-[#120E08] text-white font-sans antialiased selection:bg-[#3B82F6] selection:text-white relative pb-24">
@@ -147,7 +161,38 @@ export default function ZenitPage() {
       </header>
 
       <main className="max-w-5xl mx-auto px-4">
-        {/* Instructions Section */}
+        
+        {/* Video Tutorial & Buying Guide Section */}
+        <section className="my-6 text-center max-w-3xl mx-auto">
+          <div className="relative p-1 rounded-2xl bg-gradient-to-r from-[#35312D] via-[#3B82F6]/50 to-[#35312D] shadow-2xl">
+            <div className="bg-[#120E08] p-4 md:p-6 rounded-[14px]">
+              
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3B82F6]/10 border border-[#3B82F6]/30 text-[#3B82F6] text-xs font-semibold uppercase tracking-wider mb-3">
+                <FaPlay className="text-[10px] animate-pulse" /> Guía Rápida de Compra
+              </div>
+
+              <h2 className="text-lg md:text-2xl font-bold text-white mb-2">
+                Mira lo fácil que es comprar y hacer tu pedido
+              </h2>
+              <p className="text-xs md:text-sm text-gray-400 mb-4">
+                En este video de 1 minuto te explicamos todo el proceso paso a paso
+              </p>
+
+              <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-[#35312D] bg-black shadow-lg group">
+                <iframe
+                  className="w-full h-full"
+                  src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                  title="Video Guía de Compra - Zenit"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        {/* Instructions Section
         <section className="bg-gradient-to-br from-[#35312D]/50 via-[#35312D]/20 to-[#120E08] p-6 rounded-2xl border border-[#35312D] my-6 shadow-xl text-center">
           <h2 className="text-[#3B82F6] font-bold text-lg md:text-xl uppercase tracking-wider mb-4">
             ¿Cómo comprar?
@@ -179,7 +224,7 @@ export default function ZenitPage() {
               🚚 Si estás en la ciudad de Mérida o zonas cercanas, te descontamos el envío.
             </p>
           </div>
-        </section>
+        </section> */}
 
         {/* Products Section */}
         <section className="mt-12">
@@ -198,10 +243,10 @@ export default function ZenitPage() {
                 key={product.id}
                 className="flex flex-col justify-between rounded-2xl overflow-hidden border border-[#35312D] bg-gradient-to-br from-[#35312D] to-[#120E08] transition-all duration-300 hover:border-gray-600 hover:shadow-lg hover:shadow-[#3B82F6]/5"
               >
-                {/* Image Slider Component */}
-                <ProductImageSlider images={product.images} alt={product.title} />
+                <div className="w-full aspect-square">
+                  <ProductImageSlider images={product.images} alt={product.title} />
+                </div>
 
-                {/* Details Section */}
                 <div className="p-5 border-t border-[#35312D]/50 bg-gradient-to-t from-[#120E08]/80 to-transparent flex flex-col flex-grow justify-between">
                   <div>
                     <h3 className="text-lg font-medium text-white line-clamp-2 min-h-[3.5rem]">
@@ -216,20 +261,39 @@ export default function ZenitPage() {
                         ${product.price}
                       </span>
                     </div>
-
-                    <div className="mt-3 flex items-center gap-1.5 text-xs text-emerald-400 bg-emerald-950/30 border border-emerald-800/40 px-2.5 py-1.5 rounded-lg w-fit">
-                      {
-                        !!product.description &&
-                          <IoCheckmarkCircleOutline className="text-sm shrink-0" />
-                      }
-                      <span>{product.description}</span>
-                    </div>
                   </div>
+
+                  {/* "Ver detalles" Link to Dynamic Page */}
+                  <Link
+                    href={`/product/${product.id}`}
+                    className="mt-4 w-full bg-[#3B82F6]/10 hover:bg-[#3B82F6] text-[#3B82F6] hover:text-white font-semibold py-2.5 px-4 rounded-xl border border-[#3B82F6]/40 hover:border-[#3B82F6] transition-all duration-200 text-sm flex items-center justify-center gap-1.5"
+                  >
+                    Ver detalles
+                  </Link>
                 </div>
               </div>
             ))}
           </div>
         </section>
+
+        {/* Frequently Asked Questions Section */}
+        <section className="mt-16 bg-gradient-to-br from-[#35312D]/40 via-[#120E08] to-[#120E08] p-6 md:p-8 rounded-2xl border border-[#35312D]">
+          <div className="mb-6 text-center md:text-left">
+            <h2 className="text-2xl md:text-3xl font-extrabold tracking-wide text-white">
+              Preguntas Frecuentes
+            </h2>
+            <p className="text-xs md:text-sm text-gray-400 mt-1">
+              Resolvemos tus dudas principales sobre envíos, resistencia e instalación
+            </p>
+          </div>
+
+          <div className="space-y-3 max-w-3xl mx-auto">
+            {FAQS.map((faq, index) => (
+              <FAQAccordionItem key={index} item={faq} />
+            ))}
+          </div>
+        </section>
+
       </main>
 
       {/* Floating WhatsApp Action Button */}
@@ -238,7 +302,7 @@ export default function ZenitPage() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp"
-        className="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20ba5a] text-white p-4 rounded-full shadow-2xl shadow-black/80 transition-all duration-300 hover:scale-110 active:scale-95 flex items-center justify-center border-2 border-white/20 group"
+        className="fixed bottom-6 right-6 z-40 bg-[#25D366] hover:bg-[#20ba5a] text-white p-4 rounded-full shadow-2xl shadow-black/80 transition-all duration-300 hover:scale-110 active:scale-95 flex items-center justify-center border-2 border-white/20 group"
       >
         <FaWhatsapp className="text-3xl" />
         <span className="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-500 ease-in-out font-bold text-sm pl-0 group-hover:pl-2">

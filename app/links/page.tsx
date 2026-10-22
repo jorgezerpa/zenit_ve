@@ -3,7 +3,8 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { FaWhatsapp, FaShoppingBag, FaDumbbell, FaTools } from 'react-icons/fa';
+import { FaShoppingBag } from 'react-icons/fa';
+import { BsWhatsapp } from 'react-icons/bs';
 
 export default function InstagramLinks() {
   const phoneNumber = "584128762882";
@@ -53,7 +54,7 @@ export default function InstagramLinks() {
                 Ver Productos y Precios
               </h2>
               <p className="text-xs text-gray-400 mt-0.5">
-                Explora nuestro catálogo y haz tu pedido directamente por WhatsApp.
+                Explora nuestro catálogo y haz tu compra directamente por WhatsApp.
               </p>
             </div>
           </Link>
@@ -66,14 +67,14 @@ export default function InstagramLinks() {
             className="w-full flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-br from-[#35312D] to-[#120E08] border border-[#35312D] hover:border-emerald-500/50 transition-all duration-300 group hover:shadow-lg hover:shadow-emerald-500/5 active:scale-[0.98]"
           >
             <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl transition-colors group-hover:bg-emerald-500 group-hover:text-white">
-              <FaDumbbell />
+              <BsWhatsapp />
             </div>
-            <div className="flex-grow text-left">
+            <div className="grow text-left">
               <h2 className="font-bold text-base text-white tracking-wide group-hover:text-emerald-400 transition-colors">
-                Ventas al Mayor
+                ¿Tienes Dudas?
               </h2>
               <p className="text-xs text-gray-400 mt-0.5">
-                Te ayudamos con tu box o gimnasio ofreciéndote los mejores precios.
+                Escríbenos y responderemos todas tus preguntas
               </p>
             </div>
           </a>
