@@ -3,15 +3,14 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { FaShoppingBag } from 'react-icons/fa';
 import { BsWhatsapp } from 'react-icons/bs';
 
 export default function InstagramLinks() {
   const phoneNumber = "584128762882";
   
-  // Mensaje predefinido para asesoría al mayor / personalización
+  // Mensaje predefinido para resolver dudas antes de comprar
   const whatsappMessage = encodeURIComponent(
-    "Hola! Me interesa recibir información sobre precios al mayor para equipar mi gimnasio"
+    "Hola! Tengo algunas dudas sobre los productos y me gustaría recibir asesoría"
   );
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${whatsappMessage}`;
 
@@ -21,7 +20,7 @@ export default function InstagramLinks() {
       <div className="w-full">
         {/* Hero Section (Consistente con la tienda) */}
         <header className="flex flex-col items-center justify-center pt-16 pb-10 px-4 text-center bg-gradient-to-b from-[#35312D]/30 to-transparent">
-          <div className="relative w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-[#3B82F6] bg-[#35312D] p-1 shadow-xl shadow-black/400">
+          <div className="relative w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-[#3B82F6] bg-[#35312D] p-1 shadow-xl shadow-black/40">
             <Image
               src="/logo-big.png"
               alt="Zenit Logo"
@@ -41,25 +40,34 @@ export default function InstagramLinks() {
         {/* Contenedor de Enlaces */}
         <main className="w-full max-w-[400px] mx-auto px-4 flex flex-col gap-5 pb-16">
           
-          {/* Botón 1: Catálogo y Tienda */}
-          <Link
-            href="/"
-            className="w-full flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-br from-[#35312D] to-[#120E08] border border-[#35312D] hover:border-[#3B82F6]/50 transition-all duration-300 group hover:shadow-lg hover:shadow-[#3B82F6]/5 active:scale-[0.98]"
+          {/* Botón 1: Mercado Libre / Productos y Precios */}
+          <a
+            href={"https://www.mercadolibre.com.ve/pagina/zenit#from=share_eshop"}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-br from-[#35312D] to-[#120E08] border border-[#35312D] hover:border-emerald-500/50 transition-all duration-300 group hover:shadow-lg hover:shadow-emerald-500/5 active:scale-[0.98]"
           >
-            <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-[#3B82F6]/10 text-[#3B82F6] flex items-center justify-center text-xl transition-colors group-hover:bg-[#3B82F6] group-hover:text-white">
-              <FaShoppingBag />
+            <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-[#3B82F6]/10 p-2 flex items-center justify-center transition-colors group-hover:bg-[#3B82F6]/20">
+              <div className="relative w-full h-full">
+                <Image
+                  src="/images/ml.png"
+                  alt="Mercado Libre Logo"
+                  fill
+                  className="object-contain"
+                />
+              </div>
             </div>
             <div className="flex-grow text-left">
               <h2 className="font-bold text-base text-white tracking-wide group-hover:text-[#3B82F6] transition-colors">
                 Ver Productos y Precios
               </h2>
               <p className="text-xs text-gray-400 mt-0.5">
-                Explora nuestro catálogo y haz tu compra directamente por WhatsApp.
+                Compra por Mercado Libre y obtén envíos gratis a todo el país.
               </p>
             </div>
-          </Link>
+          </a>
 
-          {/* Botón 2: Precios al Mayor y Equipamiento de Gyms */}
+          {/* Botón 2: WhatsApp / Resolver Dudas */}
           <a
             href={whatsappUrl}
             target="_blank"
@@ -71,33 +79,13 @@ export default function InstagramLinks() {
             </div>
             <div className="grow text-left">
               <h2 className="font-bold text-base text-white tracking-wide group-hover:text-emerald-400 transition-colors">
-                ¿Tienes Dudas?
+                Puedes resolver tus dudas aquí
               </h2>
               <p className="text-xs text-gray-400 mt-0.5">
-                Escríbenos y responderemos todas tus preguntas
+                Escríbenos por WhatsApp para asesorarte y ayudarte a comprar con total seguridad.
               </p>
             </div>
           </a>
-
-          {/* Botón 3: Barras Personalizadas */}
-          {/* <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-br from-[#35312D] to-[#120E08] border border-[#35312D] hover:border-amber-500/50 transition-all duration-300 group hover:shadow-lg hover:shadow-amber-500/5 active:scale-[0.98]"
-          >
-            <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl transition-colors group-hover:bg-amber-500 group-hover:text-white">
-              <FaTools />
-            </div>
-            <div className="flex-grow text-left">
-              <h2 className="font-bold text-base text-white tracking-wide group-hover:text-amber-400 transition-colors">
-                Barras a la Medida
-              </h2>
-              <p className="text-xs text-gray-400 mt-0.5">
-                ¿Necesitas un diseño único? Fabricamos estructuras personalizadas según tus necesidades.
-              </p>
-            </div>
-          </a> */}
 
         </main>
       </div>
